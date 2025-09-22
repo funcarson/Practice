@@ -1,0 +1,19 @@
+body { font-family: Arial, sans-serif; background:#f5f7fa; color:#222; }
+.container { max-width:640px; margin:40px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+h1 { margin-top:0 }
+.add-form { display:flex; gap:8px; margin-bottom:16px }
+.add-form input { flex:1; padding:10px; border:1px solid #ddd; border-radius:4px }
+.add-form select { padding:8px; border:1px solid #ddd; border-radius:4px }
+.add-form button { padding:10px 14px; border:none; background:#0078d4; color:#fff; border-radius:4px }
+.tasks { list-style:none; padding:0; margin:0 }
+.task { display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid #f0f0f0 }
+.task.done .title { text-decoration:line-through; color:#888 }
+.toggle-form { margin:0 }
+.toggle-form .checkbox { border:none; background:transparent; font-size:18px; cursor:pointer }
+.delete-form { margin-left:8px }
+.delete { background:#e81123; color:#fff; border:none; padding:6px 8px; border-radius:4px; cursor:pointer }
+
+.undo-bar { position:fixed; left:50%; transform:translateX(-50%); bottom:20px; background:#222; color:#fff; padding:10px 14px; border-radius:6px; display:flex; gap:8px; align-items:center }
+.undo-bar.hidden { display:none }
+.undo-bar button { background:#fff; color:#222; border:none; padding:6px 8px; border-radius:4px; cursor:pointer }
+.empty { color:#666; padding:12px 0 }

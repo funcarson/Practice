@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Task Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Daily Task Tracker</h1>
+      <form action="/add" method="post" class="add-form">
+        <input name="title" placeholder="Add a task..." required />
+        <select name="type">
+          <option value="one-time">One-time</option>
+          <option value="daily">Daily</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+
+      <ul class="tasks">
+        {% for t in tasks %}
+        <li class="task {% if t.done %}done{% endif %}">
+          <form action="/toggle/{{ t.id }}" method="post" class="toggle-form">
+            <button type="submit" class="checkbox">{% if t.done %}✔{% else %}◻{% endif %}</button>
+          </form>
+          <span class="title">{{ t.title }}</span>
+          <span class="muted">[{{ t.type or 'one-time' }}]</span>
+          <form action="/delete/{{ t.id }}" method="post" class="delete-form">
+            <button type="submit" class="delete">Delete</button>
+          </form>
+        </li>
+        {% else %}
+        <li class="empty">No tasks yet. Add your first task!</li>
+        {% endfor %}
+      </ul>
+      <div id="undo-bar" class="undo-bar hidden">
+        <span>Task deleted</span>
+        <button id="undo-btn">Undo</button>
+      </div>
+    </div>
+    <script>
+    // simple undo logic: shows a bar for 6 seconds after delete; calls /undo-delete via fetch
+    (function(){
+      const undoBar = document.getElementById('undo-bar')
+      const undoBtn = document.getElementById('undo-btn')
+      let timeout = null
+      function showUndo(){
+        undoBar.classList.remove('hidden')
+        clearTimeout(timeout)
+        timeout = setTimeout(()=> undoBar.classList.add('hidden'), 6000)
+      }
+      window.showUndo = showUndo
+      undoBtn.addEventListener('click', ()=>{
+        fetch('/undo-delete', {method:'POST', headers:{'X-Requested-With':'XMLHttpRequest'}})
+          .then(()=> location.reload())
+      })
+      // Intercept delete forms and display undo
+      document.querySelectorAll('form.delete-form').forEach(f=>{
+        f.addEventListener('submit', (e)=>{
+          // allow form to submit normally; show undo bar after a short delay
+          setTimeout(showUndo, 200)
+        })
+      })
+    })()
+    </script>
+  </body>
+  </html>

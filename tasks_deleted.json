@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "title": "One-time",
+    "done": false,
+    "type": "one-time",
+    "last_done_at": null
+  },
+  {
+    "id": 1,
+    "title": "Test Task",
+    "done": true
+  },
+  {
+    "id": 2,
+    "title": "Log into computer",
+    "done": false
+  },
+  {
+    "id": 3,
+    "title": "Test Task",
+    "done": false,
+    "type": "one-time",
+    "last_done_at": null
+  },
+  {
+    "id": 4,
+    "title": "One-time",
+    "done": false,
+    "type": "one-time",
+    "last_done_at": null
+  },
+  {
+    "id": 5,
+    "title": "Daily",
+    "done": false,
+    "type": "daily",
+    "last_done_at": null
+  },
+  {
+    "id": 3,
+    "title": "Log into Global Protect (Thursday/Friday Only)",
+    "done": false,
+    "type": "one-time",
+    "last_done_at": null
+  },
+  {
+    "id": 4,
+    "title": "Log into AWS",
+    "done": false,
+    "type": "one-time",
+    "last_done_at": null
+  }
+]
